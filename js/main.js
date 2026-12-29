@@ -66,31 +66,53 @@ $('footNav').innerHTML = keys.map(k => `<button type="button">${C[k].name}</butt
 [...$('footNav').children].forEach((b, i) => b.onclick = () => { pick(keys[i], 0); $('top').scrollIntoView(); });
 $('launch').hidden = new Date() >= LAUNCH;
 
-/* ---------- Mist: soft puffs from the cap ---------- */
-const mist = $('mist'), mx = mist.getContext('2d'), puff = document.createElement('canvas'); let drops = [], misting = 0, seen = 0;
-puff.width = puff.height = 128;
-{ const g = puff.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,250,242,.55)'); r.addColorStop(.45, 'rgba(255,248,238,.2)'); r.addColorStop(1, 'rgba(255,248,238,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }
-function nozzle() { // where the main bottle's cap sits once the picture is cropped to fit
-  const w = mist.clientWidth, h = mist.clientHeight, m = innerWidth <= 760, W = m ? 740 : 2560, H = m ? 1600 : 1440, k = Math.max(w / W, h / H), top = { italiana: 256, letters: 250, jewel: 370 }[c];
-  return [m ? (w - W * k) / 2 + (1391 - 1160) * k : w - W * k + (1391 + 560) * k, (h - H * k) * (m ? 1 : .6) + (top + (m ? 520 : 260)) * k, k * (m ? 1.5 : 1)];
+/* ---------- Mist: a fine jet from the side of the spray head that slows into haze ---------- */
+const mist = $('mist'), mx = mist.getContext('2d'); let drops = [], misting = 0, seen = 0, air = 0;
+// Uneven wisps, so the haze never reads as round blobs
+const wisps = [0, 1, 2, 3].map(() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 160; const g = cv.getContext('2d');
+  for (let i = 0; i < 46; i++) {
+    const a = Math.random() * 6.28, d = Math.random() ** .7 * 46, x = 80 + Math.cos(a) * d, y = 80 + Math.sin(a) * d * .7, r = 10 + Math.random() * 22;
+    const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, 'rgba(255,251,245,.13)'); h.addColorStop(1, 'rgba(255,251,245,0)');
+    g.fillStyle = h; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  return cv;
+});
+function nozzle() { // right side of the main bottle's gold head, once the picture is cropped to fit
+  const w = mist.clientWidth, h = mist.clientHeight, m = innerWidth <= 760, W = m ? 740 : 2560, H = m ? 1600 : 1440, k = Math.max(w / W, h / H);
+  const [x, y] = { italiana: [1484, 305], letters: [1472, 312], jewel: [1466, 408] }[c];
+  return [m ? (w - W * k) / 2 + (x - 1160) * k : w - W * k + (x + 560) * k, (h - H * k) * (m ? 1 : .6) + (y + (m ? 520 : 260)) * k, k];
 }
 function spray() {
-  if (still.matches) return;
-  const [x, y, k] = nozzle();
-  for (let i = 0; i < 90; i++) { const a = Math.PI + (Math.random() - .42) * .8, v = (3 + Math.random() * 15) * k * 1.25, fine = i % 3 === 0; drops.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .8 - .6, r: fine ? .5 + Math.random() * 1.1 : (14 + Math.random() * 30) * k, g: fine ? .004 : 1.1 * k, a: fine ? .9 : .5, t: -i * .22, life: 90 + Math.random() * 90, fine }); }
+  if (still.matches || drops.length > 700) return; // quick repeat clicks don't pile up
+  const [x, y, k] = nozzle(), bell = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
+  const add = (n, haze) => { for (let i = 0; i < n; i++) {
+    const a = -.16 + bell() * (haze ? .3 : .3), v = (haze ? 5 + Math.random() * 33 : 16 + Math.random() * 40) * k;
+    drops.push({ x, y, x0: x, vx: Math.cos(a) * v, vy: Math.sin(a) * v, haze, wait: Math.random() * 24, t: 0, life: haze ? 80 + Math.random() * 90 : 28 + Math.random() * 60,
+      r: haze ? 5 * k : .25 + Math.random() * .4, grow: (1.5 + Math.random() * 1.7) * k, a: haze ? .17 : .2 + Math.random() * .4, w: wisps[i % 4], turn: Math.random() * 6.28, roll: (Math.random() - .5) * .012, seed: Math.random() * 6.28 });
+  } };
+  add(80, true); add(380, false);
   if (!misting) { seen = performance.now(); misting = requestAnimationFrame(blow); }
 }
-function blow(t) {
-  const w = mist.clientWidth, h = mist.clientHeight, dt = Math.min(3, (t - seen) / 16.7) || 1; seen = t;
-  if (mist.width !== w || mist.height !== h) { mist.width = w; mist.height = h; }
-  mx.clearRect(0, 0, w, h);
-  drops = drops.filter(d => d.t < d.life);
+function blow(now) {
+  const w = mist.clientWidth, h = mist.clientHeight, q = Math.min(1.5, devicePixelRatio), dt = Math.max(.2, Math.min(3, (now - seen) / 16.7)); seen = now; air += dt;
+  if (mist.width !== Math.round(w * q) || mist.height !== Math.round(h * q)) { mist.width = Math.round(w * q); mist.height = Math.round(h * q); }
+  mx.setTransform(q, 0, 0, q, 0, 0); mx.clearRect(0, 0, w, h); mx.lineCap = 'round'; mx.strokeStyle = '#fffcf6';
   for (const d of drops) {
-    d.t += dt; if (d.t < 0) continue;
-    const f = Math.pow(.955, dt); d.vx *= f; d.vy = d.vy * f - (d.fine ? -.02 : .012) * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.r += d.g * dt * (1 - d.t / d.life);
-    mx.globalAlpha = d.a * Math.min(1, d.t / 6) * (1 - d.t / d.life) ** 1.4;
-    if (d.fine) { mx.fillStyle = '#fffaf0'; mx.beginPath(); mx.arc(d.x, d.y, d.r, 0, 7); mx.fill(); } else mx.drawImage(puff, d.x - d.r, d.y - d.r, d.r * 2, d.r * 2);
+    if (d.wait > 0) { d.wait -= dt; continue; }
+    d.t += dt; const left = 1 - d.t / d.life; if (left <= 0) continue;
+    const f = (d.haze ? .925 : .915) ** dt; d.vx *= f; d.vy *= f;
+    // slow air currents take over once the jet has lost its force
+    const calm = Math.min(1, d.t / 40) * .05 * dt; d.vx += (Math.sin(d.y * .012 + air * .013 + d.seed) + .35) * calm; d.vy += (Math.cos(d.x * .011 + air * .011 + d.seed) - (d.haze ? .3 : -.5)) * calm;
+    d.x += d.vx * dt; d.y += d.vy * dt;
+    if (d.haze) {
+      d.r += d.grow * dt * (.35 + left * .65); d.turn += d.roll * dt; mx.globalAlpha = d.a * Math.min(1, d.t / 5) * left ** 1.6;
+      mx.save(); mx.translate(d.x, d.y); mx.rotate(d.turn); mx.drawImage(d.w, -d.r, -d.r, d.r * 2, d.r * 2); mx.restore();
+    } else {
+      mx.globalAlpha = d.a * left; mx.lineWidth = d.r * 2; mx.beginPath(); mx.moveTo(d.x, d.y); mx.lineTo(Math.max(d.x0, d.x - d.vx * .16 - .01), d.y - d.vy * .16); mx.stroke();
+    }
   }
+  drops = drops.filter(d => d.t < d.life);
   mx.globalAlpha = 1; misting = drops.length ? requestAnimationFrame(blow) : 0;
 }
 $('spray').onclick = spray; $('spray').hidden = still.matches;
