@@ -1,0 +1,11 @@
+{
+  "name": "amora-website",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/bottle.js --bundle --minify --format=iife --target=es2020 --outfile=js/bottle.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "three": "0.171.0"
+  }
+}

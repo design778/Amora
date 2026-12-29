@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amora Perfume</title>
+<meta name="description" content="Amora perfumes are made for giving. Three collections, thirty scents, for the person, for the car and for the gift box.">
+<meta name="theme-color" content="#cdbd9f">
+<link rel="icon" href="assets/img/mark-gold.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-c="italiana">
+<a class="skip" href="#scents">Skip to the scents</a>
+
+<header class="nav glass">
+  <a class="brand" href="#top" aria-label="Amora Perfume, home"><img src="assets/img/mark-gold.svg" alt="" width="42" height="39"></a>
+  <nav aria-label="Main">
+    <a href="#scents">Scents</a>
+    <a href="#packaging">Packaging</a>
+    <a href="#gift">Gift note</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="Amora collections">
+  <div class="scenes" id="scenes" aria-hidden="true"></div>
+  <canvas id="mist" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1>A scent that says something kind</h1>
+    <p id="blurb"></p>
+    <div class="acts">
+      <a class="btn solid" href="#scents">Choose a scent</a>
+      <button class="btn glass" id="spray" type="button">Spray</button>
+    </div>
+    <p class="launch" id="launch" hidden>Arriving 1 January 2027</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a collection"></div>
+</section>
+
+<section class="stage" id="scents">
+  <canvas id="bottle" role="img" aria-label="A glass perfume bottle you can turn"></canvas>
+  <div class="stills" id="stills" aria-hidden="true"></div>
+  <div class="names">
+    <h2 id="namesTitle"></h2>
+    <div class="list" id="list" role="group" aria-label="Scents"></div>
+  </div>
+  <div class="card glass" id="scent" aria-live="polite">
+    <h3 id="sName"></h3>
+    <p class="mean" id="sMean"></p>
+    <ul class="notes" id="sNotes"></ul>
+    <p class="fine" id="sType"></p>
+    <div class="seg" role="group" aria-label="Bottle">
+      <button type="button" id="fPerson">On the person</button>
+      <button type="button" id="fCar">In the car</button>
+    </div>
+    <div class="row">
+      <a class="btn solid" href="#gift">Gift this scent</a>
+      <button class="btn round" type="button" id="prev" aria-label="Previous scent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="btn round" type="button" id="next" aria-label="Next scent"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="pack" id="packaging">
+  <div class="head">
+    <h2>Look a little closer</h2>
+    <p>Move the glass over the set, or pick a part.</p>
+  </div>
+  <div class="look" id="look"><img id="setImg" alt="" width="1320" height="780"><div class="lens" id="lens" aria-hidden="true"></div></div>
+  <div class="parts" id="parts" role="group" aria-label="Parts of the set"></div>
+</section>
+
+<section class="giving">
+  <img src="assets/img/gift-box.webp" width="960" height="1080" loading="lazy" alt="Amora Cielo in a presentation box, a full bottle beside its small car bottle">
+  <div class="why">
+    <h2>Made for giving</h2>
+    <p>To colleagues, to families, to the people behind every good working relationship.</p>
+    <dl>
+      <div class="glass"><dt>On the person</dt><dd>Soft florals, musks and ambers for every day.</dd></div>
+      <div class="glass"><dt>In the car</dt><dd>A small bottle of the same scent for the family car.</dd></div>
+      <div class="glass"><dt>As a gift</dt><dd>A gift that feels chosen, for birthdays, festivals and thank-yous.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="gift" id="gift">
+  <form id="form">
+    <h2>Write the note that goes with it</h2>
+    <fieldset class="chips" id="occasions"><legend>Occasion</legend></fieldset>
+    <label for="gScent">Scent<select id="gScent"></select></label>
+    <div class="two">
+      <label for="gTo">To<input id="gTo" maxlength="28" autocomplete="off" placeholder="Their name"></label>
+      <label for="gFrom">From<input id="gFrom" maxlength="28" autocomplete="off" placeholder="Your name"></label>
+    </div>
+    <label for="gMsg">Message<textarea id="gMsg" rows="3" maxlength="160"></textarea></label>
+    <div class="row">
+      <button class="btn gold" type="submit" id="send">Seal and copy the note</button>
+      <span class="fine" id="said" role="status"></span>
+    </div>
+  </form>
+  <div class="env" id="env">
+    <div class="inside"></div>
+    <div class="flap"></div>
+    <div class="note"><p id="nTo"></p><p id="nMsg"></p><p id="nFrom"></p><p class="with" id="nWith"></p></div>
+    <div class="front"></div>
+    <button class="seal" id="seal" type="button" aria-label="Open or close the envelope" aria-pressed="false"><img src="assets/img/mark-ink.svg" alt="" width="44" height="41"></button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/img/logo-gold.svg" alt="Amora Perfume" width="2128" height="1904" loading="lazy">
+  <nav aria-label="Collections" id="footNav"></nav>
+</footer>
+
+<script src="js/bottle.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
