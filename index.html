@@ -71,7 +71,7 @@
   <div class="parts" id="parts" role="group" aria-label="Parts of the set"></div>
 </section>
 
-<section class="giving">
+<section class="giving" id="giving">
   <img src="assets/img/gift-box.webp" width="960" height="1080" loading="lazy" alt="Amora Cielo in a presentation box, a full bottle beside its small car bottle">
   <div class="why">
     <h2>Made for giving</h2>
@@ -110,8 +110,16 @@
 </main>
 
 <footer>
-  <img src="assets/img/logo-gold.svg" alt="Amora Perfume" width="2128" height="1904" loading="lazy">
-  <nav aria-label="Collections" id="footNav"></nav>
+  <div class="foot">
+    <div class="say">
+      <h2>Thirty scents for the person, the car and the gift box</h2>
+      <a class="btn gold" href="#scents">Choose a scent</a>
+    </div>
+    <nav aria-labelledby="fc"><h3 id="fc">Collections</h3><div id="footNav"></div></nav>
+    <nav aria-labelledby="fe"><h3 id="fe">Explore</h3><a href="#scents">Scents</a><a href="#packaging">Packaging</a><a href="#giving">Made for giving</a><a href="#gift">Gift note</a></nav>
+    <nav aria-labelledby="fg"><h3 id="fg">Write a note for</h3><div id="footOcc"></div></nav>
+  </div>
+  <div class="base"><span>© <span id="year">2026</span> Amora Perfume</span><a id="mail" hidden></a><a href="#top">Back to top</a></div>
 </footer>
 
 <script src="js/bottle.js"></script>

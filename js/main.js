@@ -191,6 +191,10 @@ const shut = v => { $('env').classList.toggle('shut', v); $('seal').setAttribute
 chips.forEach((b, i) => b.onclick = () => { occ = b.textContent; press(chips, i); $('gMsg').value = OCC[occ]; shut(false); renderNote(); });
 for (const id of ['gTo', 'gFrom', 'gMsg']) $(id).addEventListener('input', () => { shut(false); $('said').textContent = ''; renderNote(); });
 $('gScent').onchange = e => { const k = e.target.value.slice(0, -1); shut(false); pick(k, +e.target.value.slice(-1)); };
+$('footOcc').innerHTML = chips.map(b => `<button type="button">${b.textContent}</button>`).join('');
+[...$('footOcc').children].forEach((b, i) => b.onclick = () => { chips[i].click(); $('gift').scrollIntoView(); });
+$('year').textContent = Math.max(2026, new Date().getFullYear());
+if (CONTACT_EMAIL) { $('mail').hidden = false; $('mail').href = 'mailto:' + CONTACT_EMAIL; $('mail').textContent = CONTACT_EMAIL; }
 $('seal').onclick = () => shut(!$('env').classList.contains('shut'));
 if (CONTACT_EMAIL) $('send').textContent = 'Seal and send the request';
 $('form').onsubmit = async e => {
