@@ -230,7 +230,7 @@ pick(c, s, true);
 addEventListener('pointermove', e => { const g = e.target.closest?.('.glass'); if (!g) return; const r = g.getBoundingClientRect(); g.style.setProperty('--mx', e.clientX - r.left + 'px'); g.style.setProperty('--my', e.clientY - r.top + 'px'); }, { passive: true });
 
 // The bar turns light-on-dark over the dark sections
-{ const bar = document.querySelector('.nav'), logo = document.querySelector('.logo'), dark = document.querySelectorAll('.gift,footer'), check = () => { logo.classList.toggle('top', scrollY < 60); const night = [...dark].some(d => { const r = d.getBoundingClientRect(); return r.top < 45 && r.bottom > 45; }); for (const e of [bar, logo]) e.classList.toggle('night', night); }; addEventListener('scroll', check, { passive: true }); check(); }
+{ const bar = document.querySelector('.nav'), logo = document.querySelector('.logo'), dark = document.querySelectorAll('.gift,footer'), check = () => { logo.classList.toggle('top', scrollY < 60); const night = [...dark].some(d => { const r = d.getBoundingClientRect(); return r.top < 45 && r.bottom > 45; }); for (const e of [bar, logo]) e.classList.toggle('night', night); logo.classList.toggle('low', document.querySelector('footer').getBoundingClientRect().top < 45); }; addEventListener('scroll', check, { passive: true }); check(); }
 
 const fail = () => { if (flat) return; bottle = null; flat = true; document.documentElement.classList.add('nogl'); renderBottle(); };
 document.fonts.load('80px Marcellus').catch(() => {}).then(() => {
