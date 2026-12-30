@@ -79,7 +79,7 @@ const wisps = [0, 1, 2, 3].map(() => {
   return cv;
 });
 function nozzle() { // right side of the main bottle's gold head, once the picture is cropped to fit
-  const w = mist.clientWidth, h = mist.clientHeight, m = innerWidth <= 760, W = m ? 740 : 2560, H = m ? 1600 : 1440, k = Math.max(w / W, h / H);
+  const w = mist.clientWidth, h = mist.clientHeight, m = innerWidth <= 760, W = m ? 740 : 2480, H = m ? 1600 : 1440, k = Math.max(w / W, h / H);
   const [x, y] = { italiana: [1484, 305], letters: [1472, 312], jewel: [1466, 408] }[c];
   return [m ? (w - W * k) / 2 + (x - 1160) * k : w - W * k + (x + 560) * k, (h - H * k) * (m ? 1 : .6) + (y + (m ? 520 : 260)) * k, k];
 }
@@ -198,7 +198,11 @@ if (CONTACT_EMAIL) { $('mail').hidden = false; $('mail').href = 'mailto:' + CONT
 $('seal').onclick = () => shut(!$('env').classList.contains('shut'));
 if (CONTACT_EMAIL) $('send').textContent = 'Seal and send the request';
 $('form').onsubmit = async e => {
-  e.preventDefault(); shut(true);
+  e.preventDefault();
+  // bring the envelope into view first, so the card is seen going in
+  const box = $('env').getBoundingClientRect(), off = box.top < 60 || box.bottom > innerHeight;
+  if (off) $('env').scrollIntoView({ block: 'center' });
+  shut(false); setTimeout(() => shut(true), off && !still.matches ? 550 : 0);
   const text = [`Amora gift: ${C[c].scents[s][0]} (${C[c].name})`, `Occasion: ${occ}`, '', $('nTo').textContent, $('gMsg').value, $('gFrom').value.trim()].join('\n').trim();
   if (CONTACT_EMAIL) { location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Amora gift request')}&body=${encodeURIComponent(text)}`; return; }
   try { await navigator.clipboard.writeText(text); }

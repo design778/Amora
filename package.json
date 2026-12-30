@@ -2,6 +2,7 @@
   "name": "amora-website",
   "private": true,
   "scripts": {
+    "dev": "npm run build -- --servedir=. --serve=127.0.0.1:3000 --watch",
     "build": "esbuild src/bottle.js --bundle --minify --format=iife --target=es2020 --outfile=js/bottle.js"
   },
   "devDependencies": {

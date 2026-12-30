@@ -165,7 +165,7 @@ function mount(canvas, opts = {}) {
     } else { cur.scale.setScalar(1); cur.position.y = -.42; pivot.position.y = 0; pivot.rotation.z = 0; }
   }
   function colours(s, now) {
-    goal.uBg.set(s.bg); ['uA', 'uB', 'uC'].forEach((k, i) => goal[k].set(s.lights[i % s.lights.length]).lerp(s.kind === 'jewel' ? new THREE.Color(s.tint) : goal.uBg, s.kind === 'jewel' ? .72 : .34).lerp(goal.uBg, s.kind === 'jewel' ? .45 : 0));
+    goal.uBg.set(s.bg);['uA', 'uB', 'uC'].forEach((k, i) => goal[k].set(s.lights[i % s.lights.length]).lerp(s.kind === 'jewel' ? new THREE.Color(s.tint) : goal.uBg, s.kind === 'jewel' ? .72 : .34).lerp(goal.uBg, s.kind === 'jewel' ? .45 : 0));
     if (now) for (const k in goal) U[k].value.copy(goal[k]);
   }
   function set(s) {
@@ -175,7 +175,7 @@ function mount(canvas, opts = {}) {
   }
 
   // ---- drag to turn; the label always comes back to face you
-  canvas.addEventListener('pointerdown', e => { down = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch {} });
+  canvas.addEventListener('pointerdown', e => { down = e.clientX; try { canvas.setPointerCapture(e.pointerId); } catch { } });
   canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5;
     if (down !== null) { const d = (e.clientX - down) * .009; dragX += d; vel = d; down = e.clientX; if (still.matches) draw(); }
